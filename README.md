@@ -51,4 +51,4 @@ python app.py
 Built for educational/portfolio purposes only. Not a medical device — do not use for real diagnostic decisions.
 
 ## Author
-Khushi — B.Tech CSE, JUET Guna · Built as part of placement portfolio prep.
+Khushi — B.Tech CSE, JUET Guna.
