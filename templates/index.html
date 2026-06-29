@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Breast Cancer Diagnostic — Risk Estimator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="app-header">
+      <div>
+        <p class="kicker">Diagnostic System &middot; Breast Cancer</p>
+        <h1 class="app-title">Malignancy Risk Estimator</h1>
+        <p class="app-subtitle">Logistic Regression model trained on the Breast Cancer Wisconsin (Diagnostic) dataset. Enter cell-nuclei measurements from a biopsy to estimate malignancy risk.</p>
+      </div>
+      <div class="badge-accuracy">Test accuracy <strong>{{ accuracy }}%</strong></div>
+    </header>
+
+    <div class="grid">
+      <!-- Input panel -->
+      <div class="panel">
+        <h2 class="panel-title">Cell Nuclei Measurements</h2>
+        <p class="panel-desc">Showing the 10 most predictive features out of 30. The remaining 20 are filled in with dataset medians automatically.</p>
+
+        <div class="chip-row">
+          <span class="chip" id="loadBenign">Load benign sample</span>
+          <span class="chip" id="loadMalignant">Load malignant sample</span>
+        </div>
+
+        <form id="predictForm">
+          <div class="field-grid">
+            {% for f in fields %}
+            <div class="field">
+              <label for="{{ f.name }}">{{ f.label }}</label>
+              <input type="number" id="{{ f.name }}" name="{{ f.name }}"
+                     min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}"
+                     value="{{ f.default }}" required />
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn-primary" id="analyzeBtn">Analyze</button>
+            <button type="reset" class="btn-ghost">Reset to medians</button>
+          </div>
+        </form>
+        <p class="hint">For education/portfolio use only — not a medical device. Always rely on a qualified pathologist for real diagnoses.</p>
+      </div>
+
+      <!-- Result panel -->
+      <div class="panel sticky">
+        <h2 class="panel-title">Prediction</h2>
+        <p class="panel-desc">Result updates instantly via the Flask API — no page reload.</p>
+        <div id="resultArea">
+          <div class="result-empty" id="emptyState">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-1 2.5-1 4 0 1 .5 1.5 1 2 1 1 2 2.5 2 4.5a4 4 0 0 1-8 0M12 2a4 4 0 0 0-4 4c0 1.5 1 2.5 1 4 0 1-.5 1.5-1 2-1 1-2 2.5-2 4.5a4 4 0 0 0 8 0"/></svg>
+            Fill in the measurements and click Analyze to see the malignancy probability.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="app-footer">Breast Cancer Diagnostic &middot; Flask + scikit-learn &middot; Khushi's ML Portfolio</footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
