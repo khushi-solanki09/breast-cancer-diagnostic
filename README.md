@@ -1,3 +1,5 @@
+INTERN ID : CITS2421
+
 # Breast Cancer Diagnostic — Malignancy Risk Estimator
 
 A full-stack ML web app that predicts whether a breast tumor is **benign** or **malignant** from cell-nuclei measurements, using a Logistic Regression model trained on the classic **Breast Cancer Wisconsin (Diagnostic)** dataset (built into scikit-learn).
